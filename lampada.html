@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle da Lâmpada</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* centraliza verticalmente */
+            align-items: center;     /* centraliza horizontalmente */
+            height: 100vh;           /* altura total da tela */
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        #lampada {
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        let quebrada = false;
+        let ligada = false;
+
+        function atualizarLampada() {
+            const img = document.getElementById("lampada");
+            const btn = document.getElementById("botao");
+
+            if (quebrada) {
+                img.src = "imagens/lampada-quebrada.jpg";
+                btn.innerText = ligada ? "Desligar" : "Ligar";
+            } else if (ligada) {
+                img.src = "imagens/lampada-acesa.jpg";
+                btn.innerText = "Desligar";
+            } else {
+                img.src = "imagens/lampada-apagada.jpg";
+                btn.innerText = "Ligar";
+            }
+        }
+
+        function toggleLampada() {
+            ligada = !ligada;
+            if (!quebrada) {
+                atualizarLampada();
+            } else {
+                document.getElementById("botao").innerText = ligada ? "Desligar" : "Ligar";
+            }
+        }
+
+        function quebrarLampada() {
+            quebrada = true;
+            ligada = false;
+            atualizarLampada();
+        }
+
+        function mouseEntrou() {
+            if (!quebrada) {
+                document.getElementById("lampada").src = "imagens/lampada-acesa.jpg";
+            }
+        }
+
+        function mouseSaiu() {
+            if (!quebrada && !ligada) {
+                document.getElementById("lampada").src = "imagens/lampada-apagada.jpg";
+            }
+        }
+    </script>
+</head>
+<body onload="atualizarLampada()">
+    <h1>Acenda a Lâmpada</h1>
+    <img id="lampada" src="imagens/lampada-apagada.jpg" width="150" 
+         onclick="quebrarLampada()" 
+         onmouseover="mouseEntrou()" 
+         onmouseout="mouseSaiu()">
+    <br><br>
+    <button id="botao" onclick="toggleLampada()">Ligar</button>
+</body>
+</html>
